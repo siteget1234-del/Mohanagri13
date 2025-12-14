@@ -584,39 +584,101 @@ export default function AdminDashboard() {
   const generateSearchKeywords = (productName) => {
     const keywords = new Set();
     
-    // Helper: Roman to Telugu transliteration
+    // Common word mappings for better accuracy (Telugu agricultural terms)
+    const commonWords = {
+      // English to Telugu
+      'tomato': 'టమాటో', 'onion': 'ఉల్లిపాయ', 'potato': 'బంగాళాదుంప',
+      'chilli': 'మిర్చి', 'mirchi': 'మిర్చి', 'pepper': 'మిర్చి',
+      'rice': 'వరి', 'wheat': 'గోధుమ', 'corn': 'మొక్కజొన్న',
+      'seed': 'విత్తనం', 'seeds': 'విత్తనాలు', 'powder': 'పొడి',
+      'fertilizer': 'ఎరువు', 'pesticide': 'క్రిమిసంహారిణి',
+      'urea': 'యూరియా', 'npk': 'ఎన్పికె',
+      // Telugu to English
+      'టమాటో': 'tomato', 'ఉల్లిపాయ': 'onion', 'బంగాళాదుంప': 'potato',
+      'మిర్చి': 'mirchi', 'వరి': 'rice', 'గోధుమ': 'wheat',
+      'మొక్కజొన్న': 'corn', 'విత్తనం': 'seed', 'విత్తనాలు': 'seeds',
+      'పొడి': 'powder', 'ఎరువు': 'fertilizer', 'యూరియా': 'urea'
+    };
+    
+    // Helper: Roman to Telugu transliteration with syllable awareness
     const romanToTelugu = (text) => {
+      const lower = text.toLowerCase();
+      
+      // Check if it's a common word first
+      if (commonWords[lower]) {
+        return commonWords[lower];
+      }
+      
+      // Syllable-based mapping (consonant + vowel)
+      const syllableMap = {
+        'ta': 'ట', 'te': 'టె', 'ti': 'టి', 'to': 'టొ', 'tu': 'టు',
+        'ma': 'మ', 'me': 'మె', 'mi': 'మి', 'mo': 'మొ', 'mu': 'ము',
+        'ka': 'క', 'ke': 'కె', 'ki': 'కి', 'ko': 'కొ', 'ku': 'కు',
+        'pa': 'ప', 'pe': 'పె', 'pi': 'పి', 'po': 'పొ', 'pu': 'పు',
+        'na': 'న', 'ne': 'నె', 'ni': 'ని', 'no': 'నొ', 'nu': 'ను',
+        'sa': 'స', 'se': 'సె', 'si': 'సి', 'so': 'సొ', 'su': 'సు',
+        'la': 'ల', 'le': 'లె', 'li': 'లి', 'lo': 'లొ', 'lu': 'లు',
+        'ra': 'ర', 're': 'రె', 'ri': 'రి', 'ro': 'రొ', 'ru': 'రు',
+        'da': 'ద', 'de': 'దె', 'di': 'ది', 'do': 'దొ', 'du': 'దు',
+        'ba': 'బ', 'be': 'బె', 'bi': 'బి', 'bo': 'బొ', 'bu': 'బు',
+        'va': 'వ', 've': 'వె', 'vi': 'వి', 'vo': 'వొ', 'vu': 'వు',
+        'ya': 'య', 'ye': 'యె', 'yi': 'యి', 'yo': 'యొ', 'yu': 'యు',
+        'ga': 'గ', 'ge': 'గె', 'gi': 'గి', 'go': 'గొ', 'gu': 'గు',
+        'ja': 'జ', 'je': 'జె', 'ji': 'జి', 'jo': 'జొ', 'ju': 'జు',
+        'cha': 'చ', 'che': 'చె', 'chi': 'చి', 'cho': 'చొ', 'chu': 'చు',
+        'sha': 'శ', 'she': 'శె', 'shi': 'శి', 'sho': 'శొ', 'shu': 'శు'
+      };
+      
+      // Single consonant/vowel fallback
       const charMap = {
-        // Vowels
-        'aa': 'ఆ', 'ee': 'ఈ', 'oo': 'ఊ', 'ai': 'ఐ', 'au': 'ఔ',
-        'a': 'అ', 'i': 'ఇ', 'u': 'ఉ', 'e': 'ఎ', 'o': 'ఒ',
-        
-        // Consonants (aspirated first, then regular)
-        'kh': 'ఖ', 'gh': 'ఘ', 'ch': 'చ', 'chh': 'ఛ', 'jh': 'ఝ',
-        'th': 'థ', 'dh': 'ధ', 'ph': 'ఫ', 'bh': 'భ', 'sh': 'శ',
-        'k': 'క', 'g': 'గ', 'c': 'క', 'j': 'జ', 't': 'ట', 'd': 'డ',
+        'a': 'అ', 'e': 'ఎ', 'i': 'ఇ', 'o': 'ఒ', 'u': 'ఉ',
+        'k': 'క', 'g': 'గ', 'ch': 'చ', 'j': 'జ', 't': 'ట', 'd': 'డ',
         'n': 'న', 'p': 'ప', 'b': 'బ', 'm': 'మ', 'y': 'య', 'r': 'ర',
-        'l': 'ల', 'v': 'వ', 'w': 'వ', 's': 'స', 'h': 'హ', 'z': 'జ',
-        'f': 'ఫ', 'q': 'క'
+        'l': 'ల', 'v': 'వ', 's': 'స', 'h': 'హ'
       };
       
       let result = '';
       let i = 0;
-      const lower = text.toLowerCase();
       
       while (i < lower.length) {
         let matched = false;
-        // Try 3-char, 2-char, then 1-char matches
-        for (let len = 3; len >= 1; len--) {
-          const substr = lower.substr(i, len);
-          if (charMap[substr]) {
-            result += charMap[substr];
-            i += len;
+        
+        // Try 3-char syllable (cha, sha)
+        if (i + 2 < lower.length) {
+          const syllable3 = lower.substr(i, 3);
+          if (syllableMap[syllable3]) {
+            result += syllableMap[syllable3];
+            i += 3;
             matched = true;
-            break;
+            continue;
           }
         }
-        if (!matched) {
+        
+        // Try 2-char syllable (ta, ma, etc.)
+        if (i + 1 < lower.length) {
+          const syllable2 = lower.substr(i, 2);
+          if (syllableMap[syllable2]) {
+            result += syllableMap[syllable2];
+            i += 2;
+            matched = true;
+            continue;
+          }
+          
+          // Try 2-char consonant (ch, sh)
+          if (charMap[syllable2]) {
+            result += charMap[syllable2];
+            i += 2;
+            matched = true;
+            continue;
+          }
+        }
+        
+        // Try single char
+        if (charMap[lower[i]]) {
+          result += charMap[lower[i]];
+          i += 1;
+          matched = true;
+        } else {
           result += lower[i];
           i++;
         }
