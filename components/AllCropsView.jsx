@@ -43,7 +43,7 @@ const CROP_CATEGORIES = [
 export default function AllCropsView({ blogs, onBack, onSelectCrop, shopData }) {
   // Group crops by category with post counts, showing only crops with posts
   const groupedCrops = useMemo(() => {
-    // Build dynamic CROPS_DATA with first blog images
+    // Build dynamic CROPS_DATA with first blog images - PREDEFINED CROPS
     const CROPS_DATA_DYNAMIC = CROP_CATEGORIES.flatMap(category => 
       category.crops.map(crop => {
         // Find first blog post for this crop
@@ -57,8 +57,23 @@ export default function AllCropsView({ blogs, onBack, onSelectCrop, shopData }) 
         };
       })
     );
+
+    // Add CUSTOM CROPS from shopData
+    const customCropsData = (shopData?.customCrops || []).map(customCrop => {
+      const cropBlogs = blogs.filter(blog => blog.selectedCrop === customCrop.name);
+      const firstBlogImage = cropBlogs.length > 0 ? cropBlogs[0].image : null;
+      
+      return {
+        name: customCrop.name,
+        image: firstBlogImage || `/images/crops/${customCrop.name}.webp`, // Use first blog image or fallback
+        category: customCrop.category
+      };
+    });
+
+    // Merge predefined and custom crops
+    const allCrops = [...CROPS_DATA_DYNAMIC, ...customCropsData];
     
-    const cropsWithCounts = CROPS_DATA_DYNAMIC.map(crop => ({
+    const cropsWithCounts = allCrops.map(crop => ({
       ...crop,
       postCount: blogs.filter(blog => blog.selectedCrop === crop.name).length
     })).filter(crop => crop.postCount > 0); // Only show crops with at least 1 post
@@ -72,7 +87,7 @@ export default function AllCropsView({ blogs, onBack, onSelectCrop, shopData }) 
     });
 
     return grouped;
-  }, [blogs]);
+  }, [blogs, shopData?.customCrops]);
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
