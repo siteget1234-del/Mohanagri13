@@ -3903,6 +3903,181 @@ export default function AdminDashboard() {
         </div>
       )}
 
+      {/* Add Custom Crop Modal */}
+      {showAddCropModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-8">
+              {/* Modal Header */}
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-gray-800">కొత్త పంట జోడించండి</h2>
+                  <p className="text-sm text-gray-500 mt-1">Add New Crop to Your List</p>
+                </div>
+                <button
+                  onClick={() => {
+                    setShowAddCropModal(false);
+                    setNewCropForm({
+                      name: '',
+                      categoryType: 'existing',
+                      existingCategory: '',
+                      newCategory: ''
+                    });
+                  }}
+                  disabled={savingCrop}
+                  className="text-gray-400 hover:text-gray-600 transition"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              {/* Crop Name Input */}
+              <div className="mb-6">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  పంట పేరు (Crop Name) <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={newCropForm.name}
+                  onChange={(e) => setNewCropForm(prev => ({ ...prev, name: e.target.value }))}
+                  placeholder="ఉదా: మామిడి, కర్పూరం, etc."
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                  disabled={savingCrop}
+                  data-testid="crop-name-input"
+                />
+              </div>
+
+              {/* Category Type Selection */}
+              <div className="mb-6">
+                <label className="block text-sm font-semibold text-gray-700 mb-3">
+                  వర్గం ఎంచుకోండి (Select Category) <span className="text-red-500">*</span>
+                </label>
+                
+                <div className="space-y-4">
+                  {/* Option 1: Existing Category */}
+                  <div className="flex items-start space-x-3">
+                    <input
+                      type="radio"
+                      id="existing-category"
+                      name="categoryType"
+                      value="existing"
+                      checked={newCropForm.categoryType === 'existing'}
+                      onChange={(e) => setNewCropForm(prev => ({ 
+                        ...prev, 
+                        categoryType: e.target.value,
+                        newCategory: '' // Clear new category when switching
+                      }))}
+                      disabled={savingCrop}
+                      className="mt-1"
+                    />
+                    <div className="flex-1">
+                      <label htmlFor="existing-category" className="font-semibold text-gray-700 cursor-pointer">
+                        ఉన్న వర్గం నుండి ఎంచుకోండి (Choose from existing categories)
+                      </label>
+                      {newCropForm.categoryType === 'existing' && (
+                        <select
+                          value={newCropForm.existingCategory}
+                          onChange={(e) => setNewCropForm(prev => ({ ...prev, existingCategory: e.target.value }))}
+                          className="w-full mt-2 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                          disabled={savingCrop}
+                          data-testid="existing-category-select"
+                        >
+                          <option value="">వర్గం ఎంచుకోండి (Select category)</option>
+                          {getAllCategories().map(category => (
+                            <option key={category} value={category}>{category}</option>
+                          ))}
+                        </select>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Option 2: New Category */}
+                  <div className="flex items-start space-x-3">
+                    <input
+                      type="radio"
+                      id="new-category"
+                      name="categoryType"
+                      value="new"
+                      checked={newCropForm.categoryType === 'new'}
+                      onChange={(e) => setNewCropForm(prev => ({ 
+                        ...prev, 
+                        categoryType: e.target.value,
+                        existingCategory: '' // Clear existing category when switching
+                      }))}
+                      disabled={savingCrop}
+                      className="mt-1"
+                    />
+                    <div className="flex-1">
+                      <label htmlFor="new-category" className="font-semibold text-gray-700 cursor-pointer">
+                        కొత్త వర్గం సృష్టించండి (Create new category)
+                      </label>
+                      {newCropForm.categoryType === 'new' && (
+                        <input
+                          type="text"
+                          value={newCropForm.newCategory}
+                          onChange={(e) => setNewCropForm(prev => ({ ...prev, newCategory: e.target.value }))}
+                          placeholder="కొత్త వర్గం పేరు నమోదు చేయండి (Enter new category name)"
+                          className="w-full mt-2 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                          disabled={savingCrop}
+                          data-testid="new-category-input"
+                        />
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Info Message */}
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                <p className="text-sm text-blue-800">
+                  💡 <strong>గమనిక:</strong> మీరు జోడించిన పంట జాబితాలో కనిపిస్తుంది మరియు బ్లాగ్ పోస్ట్ చేసిన తర్వాత ఫ్రంట్‌ఎండ్‌లో చూపబడుతుంది.
+                  <br />
+                  <span className="text-xs">Note: The crop will appear in the list and show on frontend after you create a blog post for it.</span>
+                </p>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex space-x-4">
+                <button
+                  onClick={handleAddCustomCrop}
+                  disabled={savingCrop}
+                  className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition disabled:opacity-50 flex items-center justify-center space-x-2"
+                  data-testid="save-crop-btn"
+                >
+                  {savingCrop ? (
+                    <>
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                      <span>Saving...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Save className="w-5 h-5" />
+                      <span>పంట జోడించండి (Add Crop)</span>
+                    </>
+                  )}
+                </button>
+                <button
+                  onClick={() => {
+                    setShowAddCropModal(false);
+                    setNewCropForm({
+                      name: '',
+                      categoryType: 'existing',
+                      existingCategory: '',
+                      newCategory: ''
+                    });
+                  }}
+                  disabled={savingCrop}
+                  className="px-6 bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-3 rounded-lg transition disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+
       {showCropModal && cropFile && (
         <CropModal
           file={cropFile}
