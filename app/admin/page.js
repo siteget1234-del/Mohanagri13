@@ -42,6 +42,8 @@ export default function AdminDashboard() {
     products: [],
     banners: [],
     blogs: [],
+    customCrops: [], // Admin-added custom crops
+    customCategories: [], // Admin-added custom categories
     overview: {
       totalViews: 0,
       totalOrders: 0,
