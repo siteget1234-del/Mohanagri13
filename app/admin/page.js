@@ -588,37 +588,38 @@ export default function AdminDashboard() {
     const commonWords = {
       // English to Telugu - Vegetables
       'tomato': 'టమాటో', 'onion': 'ఉల్లిపాయ', 'ullipaya': 'ఉల్లిపాయ', 'potato': 'బంగాళాదుంప',
-      'brinjal': 'వంకాయ', 'eggplant': 'వంకాయ', 'cabbage': 'కాబేజీ', 'cauliflower': 'కాలీఫ్లవర్',
-      'carrot': 'క్యారెట్', 'beetroot': 'బీట్రూట్', 'pumpkin': 'గుమ్మడికాయ',
+      'brinjal': 'వంకాయ', 'eggplant': 'వంకాయ', 'vankaya': 'వంకాయ', 'cabbage': 'కాబేజీ', 
+      'cauliflower': 'కాలీఫ్లవర్', 'carrot': 'క్యారెట్', 'beetroot': 'బీట్రూట్', 'pumpkin': 'గుమ్మడికాయ',
       
       // English to Telugu - Crops  
       'chilli': 'మిర్చి', 'mirchi': 'మిర్చి', 'pepper': 'మిర్చి',
-      'rice': 'వరి', 'wheat': 'గోధుమ', 'corn': 'మొక్కజొన్న',
-      'cotton': 'పత్తి', 'sugarcane': 'చెరకు', 'turmeric': 'పసుపు',
+      'rice': 'వరి', 'wheat': 'గోధుమ', 'corn': 'మొక్కజొన్న', 'maize': 'మొక్కజొన్న',
+      'cotton': 'పత్తి', 'sugarcane': 'చెరకు', 'turmeric': 'పసుపు', 'ginger': 'అల్లం',
       
       // English to Telugu - Common Words
-      'seed': 'విత్తనం', 'seeds': 'విత్తనాలు', 'powder': 'పొడి',
-      'fertilizer': 'ఎరువు', 'pesticide': 'క్రిమిసంహారిణి',
-      'urea': 'యూరియా', 'npk': 'ఎన్పికె', 'liquid': 'ద్రవ',
-      'organic': 'సేంద్రీయ', 'natural': 'సహజ',
+      'seed': 'విత్తనం', 'seeds': 'విత్తనాలు', 'powder': 'పొడి', 'podi': 'పొడి',
+      'fertilizer': 'ఎరువు', 'pesticide': 'క్రిమిసంహారిణి', 'insecticide': 'క్రిమిసంహారిణి',
+      'urea': 'యూరియా', 'npk': 'ఎన్పికె', 'liquid': 'ద్రవ', 'drava': 'ద్రవ',
+      'organic': 'సేంద్రీయ', 'natural': 'సహజ', 'hybrid': 'సంకర',
       
       // Telugu to English - Vegetables
       'టమాటో': 'tomato', 'ఉల్లిపాయ': 'onion ullipaya', 'బంగాళాదుంప': 'potato',
-      'వంకాయ': 'brinjal eggplant', 'కాబేజీ': 'cabbage', 'కాలీఫ్లవర్': 'cauliflower',
+      'వంకాయ': 'brinjal eggplant vankaya', 'కాబేజీ': 'cabbage', 'కాలీఫ్లవర్': 'cauliflower',
       'క్యారెట్': 'carrot', 'బీట్రూట్': 'beetroot', 'గుమ్మడికాయ': 'pumpkin',
       
       // Telugu to English - Crops
       'మిర్చి': 'chilli mirchi pepper', 'వరి': 'rice', 'గోధుమ': 'wheat',
-      'మొక్కజొన్న': 'corn', 'పత్తి': 'cotton', 'చెరకు': 'sugarcane', 'పసుపు': 'turmeric',
+      'మొక్కజొన్న': 'corn maize', 'పత్తి': 'cotton', 'చెరకు': 'sugarcane', 
+      'పసుపు': 'turmeric', 'అల్లం': 'ginger',
       
       // Telugu to English - Common Words
-      'విత్తనం': 'seed', 'విత్తనాలు': 'seeds', 'పొడి': 'powder',
-      'ఎరువు': 'fertilizer', 'క్రిమిసంహారిణి': 'pesticide',
-      'యూరియా': 'urea', 'ఎన్పికె': 'npk', 'ద్రవ': 'liquid',
-      'సేంద్రీయ': 'organic', 'సహజ': 'natural'
+      'విత్తనం': 'seed', 'విత్తనాలు': 'seeds', 'పొడి': 'powder podi',
+      'ఎరువు': 'fertilizer', 'క్రిమిసంహారిణి': 'pesticide insecticide',
+      'యూరియా': 'urea', 'ఎన్పికె': 'npk', 'ద్రవ': 'liquid drava',
+      'సేంద్రీయ': 'organic', 'సహజ': 'natural', 'సంకర': 'hybrid'
     };
     
-    // Helper: Roman to Telugu transliteration with syllable awareness
+    // Helper: Enhanced Roman to Telugu transliteration with comprehensive syllable mapping
     const romanToTelugu = (text) => {
       const lower = text.toLowerCase();
       
@@ -627,32 +628,78 @@ export default function AdminDashboard() {
         return commonWords[lower];
       }
       
-      // Syllable-based mapping (consonant + vowel)
+      // Enhanced syllable-based mapping with consonant clusters and all vowel combinations
       const syllableMap = {
-        'ta': 'ట', 'te': 'టె', 'ti': 'టి', 'to': 'టొ', 'tu': 'టు',
-        'ma': 'మ', 'me': 'మె', 'mi': 'మి', 'mo': 'మొ', 'mu': 'ము',
-        'ka': 'క', 'ke': 'కె', 'ki': 'కి', 'ko': 'కొ', 'ku': 'కు',
-        'pa': 'ప', 'pe': 'పె', 'pi': 'పి', 'po': 'పొ', 'pu': 'పు',
-        'na': 'న', 'ne': 'నె', 'ni': 'ని', 'no': 'నొ', 'nu': 'ను',
-        'sa': 'స', 'se': 'సె', 'si': 'సి', 'so': 'సొ', 'su': 'సు',
-        'la': 'ల', 'le': 'లె', 'li': 'లి', 'lo': 'లొ', 'lu': 'లు',
-        'ra': 'ర', 're': 'రె', 'ri': 'రి', 'ro': 'రొ', 'ru': 'రు',
-        'da': 'ద', 'de': 'దె', 'di': 'ది', 'do': 'దొ', 'du': 'దు',
-        'ba': 'బ', 'be': 'బె', 'bi': 'బి', 'bo': 'బొ', 'bu': 'బు',
-        'va': 'వ', 've': 'వె', 'vi': 'వి', 'vo': 'వొ', 'vu': 'వు',
-        'ya': 'య', 'ye': 'యె', 'yi': 'యి', 'yo': 'యొ', 'yu': 'యు',
-        'ga': 'గ', 'ge': 'గె', 'gi': 'గి', 'go': 'గొ', 'gu': 'గు',
-        'ja': 'జ', 'je': 'జె', 'ji': 'జి', 'jo': 'జొ', 'ju': 'జు',
+        // Consonant clusters (4 chars)
+        'kshe': 'క్షె', 'kshi': 'క్షి', 'ksho': 'క్షొ', 'kshu': 'క్షు', 'ksha': 'క్ష',
+        'shra': 'శ్ర', 'shre': 'శ్రె', 'shri': 'శ్రి', 'shro': 'శ్రొ', 'shru': 'శ్రు',
+        'stra': 'స్ట్ర', 'stre': 'స్ట్రె', 'stri': 'స్ట్రి', 'stro': 'స్ట్రొ', 'stru': 'స్ట్రు',
+        
+        // Consonant clusters (3 chars)
+        'ksh': 'క్ష', 'tra': 'త్ర', 'tre': 'త్రె', 'tri': 'త్రి', 'tro': 'త్రొ', 'tru': 'త్రు',
+        'pra': 'ప్ర', 'pre': 'ప్రె', 'pri': 'ప్రి', 'pro': 'ప్రొ', 'pru': 'ప్రు',
+        'dra': 'ద్ర', 'dre': 'ద్రె', 'dri': 'ద్రి', 'dro': 'ద్రొ', 'dru': 'ద్రు',
+        'kra': 'క్ర', 'kre': 'క్రె', 'kri': 'క్రి', 'kro': 'క్రొ', 'kru': 'క్రు',
+        'gra': 'గ్ర', 'gre': 'గ్రె', 'gri': 'గ్రి', 'gro': 'గ్రొ', 'gru': 'గ్రు',
+        'bra': 'బ్ర', 'bre': 'బ్రె', 'bri': 'బ్రి', 'bro': 'బ్రొ', 'bru': 'బ్రు',
+        
+        // 3-char syllables with aspirated consonants
+        'tha': 'థ', 'the': 'థె', 'thi': 'థి', 'tho': 'థొ', 'thu': 'థు',
+        'dha': 'ధ', 'dhe': 'ధె', 'dhi': 'ధి', 'dho': 'ధొ', 'dhu': 'ధు',
+        'kha': 'ఖ', 'khe': 'ఖె', 'khi': 'ఖి', 'kho': 'ఖొ', 'khu': 'ఖు',
+        'gha': 'ఘ', 'ghe': 'ఘె', 'ghi': 'ఘి', 'gho': 'ఘొ', 'ghu': 'ఘు',
+        'pha': 'ఫ', 'phe': 'ఫె', 'phi': 'ఫి', 'pho': 'ఫొ', 'phu': 'ఫు',
+        'bha': 'భ', 'bhe': 'భె', 'bhi': 'భి', 'bho': 'భొ', 'bhu': 'భు',
         'cha': 'చ', 'che': 'చె', 'chi': 'చి', 'cho': 'చొ', 'chu': 'చు',
-        'sha': 'శ', 'she': 'శె', 'shi': 'శి', 'sho': 'శొ', 'shu': 'శు'
+        'jha': 'ఝ', 'jhe': 'ఝె', 'jhi': 'ఝి', 'jho': 'ఝొ', 'jhu': 'ఝు',
+        'sha': 'శ', 'she': 'శె', 'shi': 'శి', 'sho': 'శొ', 'shu': 'శు',
+        'nya': 'ఞ', 'nye': 'ఞె', 'nyi': 'ఞి', 'nyo': 'ఞొ', 'nyu': 'ఞు',
+        'nga': 'ఙ', 'nge': 'ఙె', 'ngi': 'ఙి', 'ngo': 'ఙొ', 'ngu': 'ఙు',
+        
+        // 2-char syllables with all vowels including long vowels
+        'taa': 'టా', 'tee': 'టీ', 'too': 'టూ', 'tai': 'టై', 'tau': 'టౌ',
+        'ta': 'ట', 'te': 'టె', 'ti': 'టి', 'to': 'టొ', 'tu': 'టు',
+        'maa': 'మా', 'mee': 'మీ', 'moo': 'మూ', 'mai': 'మై', 'mau': 'మౌ',
+        'ma': 'మ', 'me': 'మె', 'mi': 'మి', 'mo': 'మొ', 'mu': 'ము',
+        'kaa': 'కా', 'kee': 'కీ', 'koo': 'కూ', 'kai': 'కై', 'kau': 'కౌ',
+        'ka': 'క', 'ke': 'కె', 'ki': 'కి', 'ko': 'కొ', 'ku': 'కు',
+        'paa': 'పా', 'pee': 'పీ', 'poo': 'పూ', 'pai': 'పై', 'pau': 'పౌ',
+        'pa': 'ప', 'pe': 'పె', 'pi': 'పి', 'po': 'పొ', 'pu': 'పు',
+        'naa': 'నా', 'nee': 'నీ', 'noo': 'నూ', 'nai': 'నై', 'nau': 'నౌ',
+        'na': 'న', 'ne': 'నె', 'ni': 'ని', 'no': 'నొ', 'nu': 'ను',
+        'saa': 'సా', 'see': 'సీ', 'soo': 'సూ', 'sai': 'సై', 'sau': 'సౌ',
+        'sa': 'స', 'se': 'సె', 'si': 'సి', 'so': 'సొ', 'su': 'సు',
+        'laa': 'లా', 'lee': 'లీ', 'loo': 'లూ', 'lai': 'లై', 'lau': 'లౌ',
+        'la': 'ల', 'le': 'లె', 'li': 'లి', 'lo': 'లొ', 'lu': 'లు',
+        'raa': 'రా', 'ree': 'రీ', 'roo': 'రూ', 'rai': 'రై', 'rau': 'రౌ',
+        'ra': 'ర', 're': 'రె', 'ri': 'రి', 'ro': 'రొ', 'ru': 'రు',
+        'daa': 'దా', 'dee': 'దీ', 'doo': 'దూ', 'dai': 'దై', 'dau': 'దౌ',
+        'da': 'ద', 'de': 'దె', 'di': 'ది', 'do': 'దొ', 'du': 'దు',
+        'baa': 'బా', 'bee': 'బీ', 'boo': 'బూ', 'bai': 'బై', 'bau': 'బౌ',
+        'ba': 'బ', 'be': 'బె', 'bi': 'బి', 'bo': 'బొ', 'bu': 'బు',
+        'vaa': 'వా', 'vee': 'వీ', 'voo': 'వూ', 'vai': 'వై', 'vau': 'వౌ',
+        'va': 'వ', 've': 'వె', 'vi': 'వి', 'vo': 'వొ', 'vu': 'వు',
+        'yaa': 'యా', 'yee': 'యీ', 'yoo': 'యూ', 'yai': 'యై', 'yau': 'యౌ',
+        'ya': 'య', 'ye': 'యె', 'yi': 'యి', 'yo': 'యొ', 'yu': 'యు',
+        'gaa': 'గా', 'gee': 'గీ', 'goo': 'గూ', 'gai': 'గై', 'gau': 'గౌ',
+        'ga': 'గ', 'ge': 'గె', 'gi': 'గి', 'go': 'గొ', 'gu': 'గు',
+        'jaa': 'జా', 'jee': 'జీ', 'joo': 'జూ', 'jai': 'జై', 'jau': 'జౌ',
+        'ja': 'జ', 'je': 'జె', 'ji': 'జి', 'jo': 'జొ', 'ju': 'జు',
+        'haa': 'హా', 'hee': 'హీ', 'hoo': 'హూ', 'hai': 'హై', 'hau': 'హౌ',
+        'ha': 'హ', 'he': 'హె', 'hi': 'హి', 'ho': 'హొ', 'hu': 'హు',
+        'waa': 'వా', 'wee': 'వీ', 'woo': 'వూ', 'wai': 'వై', 'wau': 'వౌ',
+        'wa': 'వ', 'we': 'వె', 'wi': 'వి', 'wo': 'వొ', 'wu': 'వు'
       };
       
-      // Single consonant/vowel fallback
+      // Enhanced single character/vowel fallback
       const charMap = {
+        // Long and short vowels
+        'aa': 'ఆ', 'ee': 'ఈ', 'oo': 'ఊ', 'ai': 'ఐ', 'au': 'ఔ',
         'a': 'అ', 'e': 'ఎ', 'i': 'ఇ', 'o': 'ఒ', 'u': 'ఉ',
+        // Consonants
         'k': 'క', 'g': 'గ', 'ch': 'చ', 'j': 'జ', 't': 'ట', 'd': 'డ',
         'n': 'న', 'p': 'ప', 'b': 'బ', 'm': 'మ', 'y': 'య', 'r': 'ర',
-        'l': 'ల', 'v': 'వ', 's': 'స', 'h': 'హ'
+        'l': 'ల', 'v': 'వ', 's': 'స', 'h': 'హ', 'w': 'వ', 'z': 'జ'
       };
       
       let result = '';
@@ -661,7 +708,18 @@ export default function AdminDashboard() {
       while (i < lower.length) {
         let matched = false;
         
-        // Try 3-char syllable (cha, sha)
+        // Try 4-char syllable (consonant clusters)
+        if (i + 3 < lower.length) {
+          const syllable4 = lower.substr(i, 4);
+          if (syllableMap[syllable4]) {
+            result += syllableMap[syllable4];
+            i += 4;
+            matched = true;
+            continue;
+          }
+        }
+        
+        // Try 3-char syllable (cha, sha, kha, long vowels)
         if (i + 2 < lower.length) {
           const syllable3 = lower.substr(i, 3);
           if (syllableMap[syllable3]) {
@@ -672,7 +730,7 @@ export default function AdminDashboard() {
           }
         }
         
-        // Try 2-char syllable (ta, ma, etc.)
+        // Try 2-char syllable (ta, ma, etc.) or 2-char consonant (ch, sh)
         if (i + 1 < lower.length) {
           const syllable2 = lower.substr(i, 2);
           if (syllableMap[syllable2]) {
@@ -682,7 +740,7 @@ export default function AdminDashboard() {
             continue;
           }
           
-          // Try 2-char consonant (ch, sh)
+          // Try 2-char mapping (ch, sh, aa, ee, etc.)
           if (charMap[syllable2]) {
             result += charMap[syllable2];
             i += 2;
@@ -704,7 +762,7 @@ export default function AdminDashboard() {
       return result;
     };
     
-    // Helper: Telugu to Roman transliteration
+    // Helper: Enhanced Telugu to Roman transliteration with better matra handling
     const teluguToRoman = (text) => {
       // Check if it's a common word first
       if (commonWords[text]) {
@@ -725,35 +783,43 @@ export default function AdminDashboard() {
         'ప': 'pa', 'ఫ': 'pha', 'బ': 'ba', 'భ': 'bha', 'మ': 'ma',
         'య': 'ya', 'ర': 'ra', 'ఱ': 'rra', 'ల': 'la', 'ళ': 'la', 'ఴ': 'zha',
         'వ': 'va', 'శ': 'sha', 'ష': 'sha', 'స': 'sa', 'హ': 'ha',
-        'క్ష': 'ksha',
+        'క్ష': 'ksha', 'జ్ఞ': 'gnya',
         
         // Vowel signs (matras) - these modify the consonant
         'ా': 'aa', 'ి': 'i', 'ీ': 'ee', 'ు': 'u', 'ూ': 'oo',
-        'ృ': 'ru', 'ౄ': 'ruu', 'ె': 'e', 'ే': 'e', 'ै': 'ai',
+        'ృ': 'ru', 'ౄ': 'ruu', 'ె': 'e', 'ే': 'e', 'ై': 'ai',
         'ొ': 'o', 'ో': 'o', 'ౌ': 'au', 'ం': 'm', 'ః': 'h', '్': ''
       };
+      
+      // Matras that modify consonants (not standalone)
+      const matraChars = ['ా', 'ి', 'ీ', 'ు', 'ూ', 'ృ', 'ౄ', 'ె', 'ే', 'ై', 'ొ', 'ో', 'ౌ', 'ం', 'ః', '్'];
       
       let result = '';
       let i = 0;
       
       while (i < text.length) {
-        // Check for compound characters first
+        // Check for compound characters first (2 chars)
         if (i + 1 < text.length && charMap[text.substr(i, 2)]) {
           result += charMap[text.substr(i, 2)];
           i += 2;
-        } else if (charMap[text[i]]) {
+          continue;
+        }
+        
+        if (charMap[text[i]]) {
           const char = charMap[text[i]];
+          const currentChar = text[i];
           
-          // If it's a consonant and next is a vowel sign (matra), replace the 'a'
-          if (char.endsWith('a') && i + 1 < text.length && charMap[text[i + 1]]) {
+          // If it's a consonant with inherent 'a' and next is a matra
+          if (char.endsWith('a') && i + 1 < text.length && matraChars.includes(text[i + 1])) {
             const matra = charMap[text[i + 1]];
-            if (matra && !['ka', 'ga', 'cha', 'ja', 'ta', 'da', 'na', 'pa', 'ba', 'ma', 'ya', 'ra', 'la', 'va', 'sa', 'ha'].includes(matra)) {
-              // It's a vowel sign, so replace the 'a'
-              result += char.slice(0, -1) + matra;
+            if (matra === '') {
+              // Halant/Virama - removes inherent 'a'
+              result += char.slice(0, -1);
               i += 2;
             } else {
-              result += char;
-              i++;
+              // Replace 'a' with the matra
+              result += char.slice(0, -1) + matra;
+              i += 2;
             }
           } else {
             result += char;
