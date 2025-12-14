@@ -175,6 +175,16 @@ export default function AdminDashboard() {
   const [importFile, setImportFile] = useState(null);
   const [importing, setImporting] = useState(false);
 
+  // Custom Crop Management States
+  const [showAddCropModal, setShowAddCropModal] = useState(false);
+  const [newCropForm, setNewCropForm] = useState({
+    name: '',
+    categoryType: 'existing', // 'existing' or 'new'
+    existingCategory: '',
+    newCategory: ''
+  });
+  const [savingCrop, setSavingCrop] = useState(false);
+
   useEffect(() => {
     checkAuth();
     loadPendingProducts();
