@@ -586,18 +586,36 @@ export default function AdminDashboard() {
     
     // Common word mappings for better accuracy (Telugu agricultural terms)
     const commonWords = {
-      // English to Telugu
+      // English to Telugu - Vegetables
       'tomato': 'టమాటో', 'onion': 'ఉల్లిపాయ', 'ullipaya': 'ఉల్లిపాయ', 'potato': 'బంగాళాదుంప',
+      'brinjal': 'వంకాయ', 'eggplant': 'వంకాయ', 'cabbage': 'కాబేజీ', 'cauliflower': 'కాలీఫ్లవర్',
+      'carrot': 'క్యారెట్', 'beetroot': 'బీట్రూట్', 'pumpkin': 'గుమ్మడికాయ',
+      
+      // English to Telugu - Crops  
       'chilli': 'మిర్చి', 'mirchi': 'మిర్చి', 'pepper': 'మిర్చి',
       'rice': 'వరి', 'wheat': 'గోధుమ', 'corn': 'మొక్కజొన్న',
+      'cotton': 'పత్తి', 'sugarcane': 'చెరకు', 'turmeric': 'పసుపు',
+      
+      // English to Telugu - Common Words
       'seed': 'విత్తనం', 'seeds': 'విత్తనాలు', 'powder': 'పొడి',
       'fertilizer': 'ఎరువు', 'pesticide': 'క్రిమిసంహారిణి',
-      'urea': 'యూరియా', 'npk': 'ఎన్పికె',
-      // Telugu to English
+      'urea': 'యూరియా', 'npk': 'ఎన్పికె', 'liquid': 'ద్రవ',
+      'organic': 'సేంద్రీయ', 'natural': 'సహజ',
+      
+      // Telugu to English - Vegetables
       'టమాటో': 'tomato', 'ఉల్లిపాయ': 'onion ullipaya', 'బంగాళాదుంప': 'potato',
-      'మిర్చి': 'mirchi', 'వరి': 'rice', 'గోధుమ': 'wheat',
-      'మొక్కజొన్న': 'corn', 'విత్తనం': 'seed', 'విత్తనాలు': 'seeds',
-      'పొడి': 'powder', 'ఎరువు': 'fertilizer', 'యూరియా': 'urea'
+      'వంకాయ': 'brinjal eggplant', 'కాబేజీ': 'cabbage', 'కాలీఫ్లవర్': 'cauliflower',
+      'క్యారెట్': 'carrot', 'బీట్రూట్': 'beetroot', 'గుమ్మడికాయ': 'pumpkin',
+      
+      // Telugu to English - Crops
+      'మిర్చి': 'chilli mirchi pepper', 'వరి': 'rice', 'గోధుమ': 'wheat',
+      'మొక్కజొన్న': 'corn', 'పత్తి': 'cotton', 'చెరకు': 'sugarcane', 'పసుపు': 'turmeric',
+      
+      // Telugu to English - Common Words
+      'విత్తనం': 'seed', 'విత్తనాలు': 'seeds', 'పొడి': 'powder',
+      'ఎరువు': 'fertilizer', 'క్రిమిసంహారిణి': 'pesticide',
+      'యూరియా': 'urea', 'ఎన్పికె': 'npk', 'ద్రవ': 'liquid',
+      'సేంద్రీయ': 'organic', 'సహజ': 'natural'
     };
     
     // Helper: Roman to Telugu transliteration with syllable awareness
