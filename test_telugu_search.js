@@ -4,39 +4,101 @@
 const generateSearchKeywords = (productName) => {
   const keywords = new Set();
   
-  // Helper: Roman to Telugu transliteration
+  // Common word mappings for better accuracy (Telugu agricultural terms)
+  const commonWords = {
+    // English to Telugu
+    'tomato': 'టమాటో', 'onion': 'ఉల్లిపాయ', 'potato': 'బంగాళాదుంప',
+    'chilli': 'మిర్చి', 'mirchi': 'మిర్చి', 'pepper': 'మిర్చి',
+    'rice': 'వరి', 'wheat': 'గోధుమ', 'corn': 'మొక్కజొన్న',
+    'seed': 'విత్తనం', 'seeds': 'విత్తనాలు', 'powder': 'పొడి',
+    'fertilizer': 'ఎరువు', 'pesticide': 'క్రిమిసంహారిణి',
+    'urea': 'యూరియా', 'npk': 'ఎన్పికె',
+    // Telugu to English
+    'టమాటో': 'tomato', 'ఉల్లిపాయ': 'onion', 'బంగాళాదుంప': 'potato',
+    'మిర్చి': 'mirchi', 'వరి': 'rice', 'గోధుమ': 'wheat',
+    'మొక్కజొన్న': 'corn', 'విత్తనం': 'seed', 'విత్తనాలు': 'seeds',
+    'పొడి': 'powder', 'ఎరువు': 'fertilizer', 'యూరియా': 'urea'
+  };
+  
+  // Helper: Roman to Telugu transliteration with syllable awareness
   const romanToTelugu = (text) => {
+    const lower = text.toLowerCase();
+    
+    // Check if it's a common word first
+    if (commonWords[lower]) {
+      return commonWords[lower];
+    }
+    
+    // Syllable-based mapping (consonant + vowel)
+    const syllableMap = {
+      'ta': 'ట', 'te': 'టె', 'ti': 'టి', 'to': 'టొ', 'tu': 'టు',
+      'ma': 'మ', 'me': 'మె', 'mi': 'మి', 'mo': 'మొ', 'mu': 'ము',
+      'ka': 'క', 'ke': 'కె', 'ki': 'కి', 'ko': 'కొ', 'ku': 'కు',
+      'pa': 'ప', 'pe': 'పె', 'pi': 'పి', 'po': 'పొ', 'pu': 'పు',
+      'na': 'న', 'ne': 'నె', 'ni': 'ని', 'no': 'నొ', 'nu': 'ను',
+      'sa': 'స', 'se': 'సె', 'si': 'సి', 'so': 'సొ', 'su': 'సు',
+      'la': 'ల', 'le': 'లె', 'li': 'లి', 'lo': 'లొ', 'lu': 'లు',
+      'ra': 'ర', 're': 'రె', 'ri': 'రి', 'ro': 'రొ', 'ru': 'రు',
+      'da': 'ద', 'de': 'దె', 'di': 'ది', 'do': 'దొ', 'du': 'దు',
+      'ba': 'బ', 'be': 'బె', 'bi': 'బి', 'bo': 'బొ', 'bu': 'బు',
+      'va': 'వ', 've': 'వె', 'vi': 'వి', 'vo': 'వొ', 'vu': 'వు',
+      'ya': 'య', 'ye': 'యె', 'yi': 'యి', 'yo': 'యొ', 'yu': 'యు',
+      'ga': 'గ', 'ge': 'గె', 'gi': 'గి', 'go': 'గొ', 'gu': 'గు',
+      'ja': 'జ', 'je': 'జె', 'ji': 'జి', 'jo': 'జొ', 'ju': 'జు',
+      'cha': 'చ', 'che': 'చె', 'chi': 'చి', 'cho': 'చొ', 'chu': 'చు',
+      'sha': 'శ', 'she': 'శె', 'shi': 'శి', 'sho': 'శొ', 'shu': 'శు'
+    };
+    
+    // Single consonant/vowel fallback
     const charMap = {
-      // Vowels
-      'aa': 'ఆ', 'ee': 'ఈ', 'oo': 'ఊ', 'ai': 'ఐ', 'au': 'ఔ',
-      'a': 'అ', 'i': 'ఇ', 'u': 'ఉ', 'e': 'ఎ', 'o': 'ఒ',
-      
-      // Consonants (aspirated first, then regular)
-      'kh': 'ఖ', 'gh': 'ఘ', 'ch': 'చ', 'chh': 'ఛ', 'jh': 'ఝ',
-      'th': 'థ', 'dh': 'ధ', 'ph': 'ఫ', 'bh': 'భ', 'sh': 'శ',
-      'k': 'క', 'g': 'గ', 'c': 'క', 'j': 'జ', 't': 'ట', 'd': 'డ',
+      'a': 'అ', 'e': 'ఎ', 'i': 'ఇ', 'o': 'ఒ', 'u': 'ఉ',
+      'k': 'క', 'g': 'గ', 'ch': 'చ', 'j': 'జ', 't': 'ట', 'd': 'డ',
       'n': 'న', 'p': 'ప', 'b': 'బ', 'm': 'మ', 'y': 'య', 'r': 'ర',
-      'l': 'ల', 'v': 'వ', 'w': 'వ', 's': 'స', 'h': 'హ', 'z': 'జ',
-      'f': 'ఫ', 'q': 'క'
+      'l': 'ల', 'v': 'వ', 's': 'స', 'h': 'హ'
     };
     
     let result = '';
     let i = 0;
-    const lower = text.toLowerCase();
     
     while (i < lower.length) {
       let matched = false;
-      // Try 3-char, 2-char, then 1-char matches
-      for (let len = 3; len >= 1; len--) {
-        const substr = lower.substr(i, len);
-        if (charMap[substr]) {
-          result += charMap[substr];
-          i += len;
+      
+      // Try 3-char syllable (cha, sha)
+      if (i + 2 < lower.length) {
+        const syllable3 = lower.substr(i, 3);
+        if (syllableMap[syllable3]) {
+          result += syllableMap[syllable3];
+          i += 3;
           matched = true;
-          break;
+          continue;
         }
       }
-      if (!matched) {
+      
+      // Try 2-char syllable (ta, ma, etc.)
+      if (i + 1 < lower.length) {
+        const syllable2 = lower.substr(i, 2);
+        if (syllableMap[syllable2]) {
+          result += syllableMap[syllable2];
+          i += 2;
+          matched = true;
+          continue;
+        }
+        
+        // Try 2-char consonant (ch, sh)
+        if (charMap[syllable2]) {
+          result += charMap[syllable2];
+          i += 2;
+          matched = true;
+          continue;
+        }
+      }
+      
+      // Try single char
+      if (charMap[lower[i]]) {
+        result += charMap[lower[i]];
+        i += 1;
+        matched = true;
+      } else {
         result += lower[i];
         i++;
       }
@@ -46,32 +108,65 @@ const generateSearchKeywords = (productName) => {
   
   // Helper: Telugu to Roman transliteration
   const teluguToRoman = (text) => {
+    // Check if it's a common word first
+    if (commonWords[text]) {
+      return commonWords[text];
+    }
+    
     const charMap = {
       // Independent Vowels
       'అ': 'a', 'ఆ': 'aa', 'ఇ': 'i', 'ఈ': 'ee', 'ఉ': 'u', 'ఊ': 'oo',
       'ఋ': 'ru', 'ౠ': 'ruu', 'ఎ': 'e', 'ఏ': 'e', 'ఐ': 'ai',
       'ఒ': 'o', 'ఓ': 'o', 'ఔ': 'au',
       
-      // Consonants
-      'క': 'k', 'ఖ': 'kh', 'గ': 'g', 'ఘ': 'gh', 'ఙ': 'ng',
-      'చ': 'ch', 'ఛ': 'chh', 'జ': 'j', 'ఝ': 'jh', 'ఞ': 'ny',
-      'ట': 't', 'ఠ': 'th', 'డ': 'd', 'ఢ': 'dh', 'ణ': 'n',
-      'త': 't', 'థ': 'th', 'ద': 'd', 'ధ': 'dh', 'న': 'n',
-      'ప': 'p', 'ఫ': 'ph', 'బ': 'b', 'భ': 'bh', 'మ': 'm',
-      'య': 'y', 'ర': 'r', 'ఱ': 'r', 'ల': 'l', 'ళ': 'l', 'ఴ': 'zh',
-      'వ': 'v', 'శ': 'sh', 'ష': 'sh', 'స': 's', 'హ': 'h',
-      'క్ష': 'ksh', 'ఱ': 'rr',
+      // Consonants with inherent 'a'
+      'క': 'ka', 'ఖ': 'kha', 'గ': 'ga', 'ఘ': 'gha', 'ఙ': 'nga',
+      'చ': 'cha', 'ఛ': 'chha', 'జ': 'ja', 'ఝ': 'jha', 'ఞ': 'nya',
+      'ట': 'ta', 'ఠ': 'tha', 'డ': 'da', 'ఢ': 'dha', 'ణ': 'na',
+      'త': 'tha', 'థ': 'thha', 'ద': 'dha', 'ధ': 'dhha', 'న': 'na',
+      'ప': 'pa', 'ఫ': 'pha', 'బ': 'ba', 'భ': 'bha', 'మ': 'ma',
+      'య': 'ya', 'ర': 'ra', 'ఱ': 'rra', 'ల': 'la', 'ళ': 'la', 'ఴ': 'zha',
+      'వ': 'va', 'శ': 'sha', 'ష': 'sha', 'స': 'sa', 'హ': 'ha',
+      'క్ష': 'ksha',
       
-      // Vowel signs (matras)
+      // Vowel signs (matras) - these modify the consonant
       'ా': 'aa', 'ి': 'i', 'ీ': 'ee', 'ు': 'u', 'ూ': 'oo',
-      'ృ': 'ru', 'ౄ': 'ruu', 'ె': 'e', 'ే': 'e', 'ై': 'ai',
+      'ృ': 'ru', 'ౄ': 'ruu', 'ె': 'e', 'ే': 'e', 'ै': 'ai',
       'ొ': 'o', 'ో': 'o', 'ౌ': 'au', 'ం': 'm', 'ః': 'h', '్': ''
     };
     
     let result = '';
-    for (let char of text) {
-      result += charMap[char] || char;
+    let i = 0;
+    
+    while (i < text.length) {
+      // Check for compound characters first
+      if (i + 1 < text.length && charMap[text.substr(i, 2)]) {
+        result += charMap[text.substr(i, 2)];
+        i += 2;
+      } else if (charMap[text[i]]) {
+        const char = charMap[text[i]];
+        
+        // If it's a consonant and next is a vowel sign (matra), replace the 'a'
+        if (char.endsWith('a') && i + 1 < text.length && charMap[text[i + 1]]) {
+          const matra = charMap[text[i + 1]];
+          if (matra && !['ka', 'ga', 'cha', 'ja', 'ta', 'da', 'na', 'pa', 'ba', 'ma', 'ya', 'ra', 'la', 'va', 'sa', 'ha'].includes(matra)) {
+            // It's a vowel sign, so replace the 'a'
+            result += char.slice(0, -1) + matra;
+            i += 2;
+          } else {
+            result += char;
+            i++;
+          }
+        } else {
+          result += char;
+          i++;
+        }
+      } else {
+        result += text[i];
+        i++;
+      }
     }
+    
     return result;
   };
   
