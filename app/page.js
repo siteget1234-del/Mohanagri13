@@ -1300,26 +1300,17 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Search Bar Row */}
-          <div className="relative">
-            <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg">
-              <input
-                type="text"
-                placeholder="Search for products, brands and more"
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setShowSearch(true);
-                  setSelectedCategory(null);
-                }}
-                onFocus={() => setShowSearch(true)}
-                className="w-full pl-5 pr-14 py-3 text-gray-700 placeholder-gray-500 focus:outline-none bg-transparent"
-              />
-              <button className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-[#177B3B] hover:bg-[#01582E] p-2.5 rounded-xl transition-all duration-200">
-                <Search className="w-5 h-5 text-white" />
-              </button>
-            </div>
-          </div>
+          {/* Enhanced Search Bar with Autocomplete */}
+          <SearchBar
+            value={searchQuery}
+            products={products}
+            onSearch={(query) => {
+              setSearchQuery(query);
+              setShowSearch(true);
+              setSelectedCategory(null);
+            }}
+            onFocus={() => setShowSearch(true)}
+          />
         </div>
       </header>
 
