@@ -688,32 +688,65 @@ export default function AdminDashboard() {
     
     // Helper: Telugu to Roman transliteration
     const teluguToRoman = (text) => {
+      // Check if it's a common word first
+      if (commonWords[text]) {
+        return commonWords[text];
+      }
+      
       const charMap = {
         // Independent Vowels
         'అ': 'a', 'ఆ': 'aa', 'ఇ': 'i', 'ఈ': 'ee', 'ఉ': 'u', 'ఊ': 'oo',
         'ఋ': 'ru', 'ౠ': 'ruu', 'ఎ': 'e', 'ఏ': 'e', 'ఐ': 'ai',
         'ఒ': 'o', 'ఓ': 'o', 'ఔ': 'au',
         
-        // Consonants
-        'క': 'k', 'ఖ': 'kh', 'ග': 'g', 'ఘ': 'gh', 'ఙ': 'ng',
-        'చ': 'ch', 'ఛ': 'chh', 'జ': 'j', 'ఝ': 'jh', 'ఞ': 'ny',
-        'ట': 't', 'ఠ': 'th', 'డ': 'd', 'ఢ': 'dh', 'ణ': 'n',
-        'త': 't', 'థ': 'th', 'ద': 'd', 'ధ': 'dh', 'న': 'n',
-        'ప': 'p', 'ఫ': 'ph', 'బ': 'b', 'భ': 'bh', 'మ': 'm',
-        'య': 'y', 'ర': 'r', 'ఱ': 'r', 'ల': 'l', 'ళ': 'l', 'ఴ': 'zh',
-        'వ': 'v', 'శ': 'sh', 'ష': 'sh', 'స': 's', 'హ': 'h',
-        'క్ష': 'ksh', 'ఱ': 'rr',
+        // Consonants with inherent 'a'
+        'క': 'ka', 'ఖ': 'kha', 'గ': 'ga', 'ఘ': 'gha', 'ఙ': 'nga',
+        'చ': 'cha', 'ఛ': 'chha', 'జ': 'ja', 'ఝ': 'jha', 'ఞ': 'nya',
+        'ట': 'ta', 'ఠ': 'tha', 'డ': 'da', 'ఢ': 'dha', 'ణ': 'na',
+        'త': 'tha', 'థ': 'thha', 'ద': 'dha', 'ధ': 'dhha', 'న': 'na',
+        'ప': 'pa', 'ఫ': 'pha', 'బ': 'ba', 'భ': 'bha', 'మ': 'ma',
+        'య': 'ya', 'ర': 'ra', 'ఱ': 'rra', 'ల': 'la', 'ళ': 'la', 'ఴ': 'zha',
+        'వ': 'va', 'శ': 'sha', 'ష': 'sha', 'స': 'sa', 'హ': 'ha',
+        'క్ష': 'ksha',
         
-        // Vowel signs (matras)
+        // Vowel signs (matras) - these modify the consonant
         'ా': 'aa', 'ి': 'i', 'ీ': 'ee', 'ు': 'u', 'ూ': 'oo',
-        'ృ': 'ru', 'ౄ': 'ruu', 'ె': 'e', 'ే': 'e', 'ై': 'ai',
+        'ృ': 'ru', 'ౄ': 'ruu', 'ె': 'e', 'ే': 'e', 'ै': 'ai',
         'ొ': 'o', 'ో': 'o', 'ౌ': 'au', 'ం': 'm', 'ః': 'h', '్': ''
       };
       
       let result = '';
-      for (let char of text) {
-        result += charMap[char] || char;
+      let i = 0;
+      
+      while (i < text.length) {
+        // Check for compound characters first
+        if (i + 1 < text.length && charMap[text.substr(i, 2)]) {
+          result += charMap[text.substr(i, 2)];
+          i += 2;
+        } else if (charMap[text[i]]) {
+          const char = charMap[text[i]];
+          
+          // If it's a consonant and next is a vowel sign (matra), replace the 'a'
+          if (char.endsWith('a') && i + 1 < text.length && charMap[text[i + 1]]) {
+            const matra = charMap[text[i + 1]];
+            if (matra && !['ka', 'ga', 'cha', 'ja', 'ta', 'da', 'na', 'pa', 'ba', 'ma', 'ya', 'ra', 'la', 'va', 'sa', 'ha'].includes(matra)) {
+              // It's a vowel sign, so replace the 'a'
+              result += char.slice(0, -1) + matra;
+              i += 2;
+            } else {
+              result += char;
+              i++;
+            }
+          } else {
+            result += char;
+            i++;
+          }
+        } else {
+          result += text[i];
+          i++;
+        }
       }
+      
       return result;
     };
     
