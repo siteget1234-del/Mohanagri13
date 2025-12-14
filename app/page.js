@@ -395,30 +395,25 @@ export default function Home() {
     }
   }, [banners.length]);
 
-  // Enhanced search functionality with keyword mapping - Category Aware
+  // Enhanced search functionality with advanced algorithm - Category Aware
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
     
-    const query = searchQuery.toLowerCase();
-    
-    // First filter products by category if on category page
-    const productsToSearch = selectedCategory 
-      ? products.filter(p => p.category === selectedCategory)
-      : products;
-    
-    // Then apply search filter
-    return productsToSearch.filter(product => {
-      const matchesName = product.name?.toLowerCase().includes(query);
-      const matchesDescription = product.description?.toLowerCase().includes(query);
-      const matchesCategory = product.category?.toLowerCase().includes(query);
-      
-      // Search in hidden keywords
-      const matchesKeywords = product.searchKeywords?.some(keyword => 
-        keyword.toLowerCase().includes(query) || query.includes(keyword.toLowerCase())
-      );
-      
-      return matchesName || matchesDescription || matchesCategory || matchesKeywords;
+    // Use advanced search algorithm with fuzzy matching and relevance scoring
+    const results = performSearch(products, searchQuery, {
+      selectedCategory,
+      minScore: 10, // Minimum relevance score
+      maxResults: 100,
+      enableFuzzy: true,
+      enableStemming: true
     });
+    
+    // Log search for analytics
+    if (results.length > 0) {
+      logSearch(searchQuery, results.length);
+    }
+    
+    return results;
   }, [searchQuery, products, selectedCategory]);
 
   const addToCart = (product, quantity = 1, offerType = 'regular') => {
