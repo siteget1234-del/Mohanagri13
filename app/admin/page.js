@@ -2755,7 +2755,7 @@ export default function AdminDashboard() {
                 {!editingProduct && pendingProducts.length > 0 && (
                   <div className="mt-3 bg-blue-50 border border-blue-200 rounded-lg p-3">
                     <p className="text-sm text-blue-800">
-                      💡 <strong>Tip:</strong> You have {pendingProducts.length} pending product(s). Click "Save All" below to commit them to the database.
+                      💡 <strong>Tip:</strong> You have {pendingProducts.length} pending product(s). Click &quot;Save All&quot; below to commit them to the database.
                     </p>
                   </div>
                 )}
