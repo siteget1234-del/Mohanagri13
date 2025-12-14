@@ -584,16 +584,20 @@ export default function AdminDashboard() {
   const generateSearchKeywords = (productName) => {
     const keywords = new Set();
     
-    // Helper: Roman to Devanagari transliteration
-    const romanToDevanagari = (text) => {
+    // Helper: Roman to Telugu transliteration
+    const romanToTelugu = (text) => {
       const charMap = {
-        'a': 'अ', 'aa': 'आ', 'i': 'इ', 'ee': 'ई', 'u': 'उ', 'oo': 'ऊ',
-        'e': 'ए', 'ai': 'ऐ', 'o': 'ओ', 'au': 'औ',
-        'k': 'क', 'kh': 'ख', 'g': 'ग', 'gh': 'घ', 'ch': 'च', 'chh': 'छ',
-        'j': 'ज', 'jh': 'झ', 't': 'ट', 'th': 'ठ', 'd': 'ड', 'dh': 'ढ',
-        'n': 'न', 'p': 'प', 'ph': 'फ', 'b': 'ब', 'bh': 'भ', 'm': 'म',
-        'y': 'य', 'r': 'र', 'l': 'ल', 'v': 'व', 'w': 'व', 'sh': 'श',
-        's': 'स', 'h': 'ह', 'z': 'ज', 'f': 'फ'
+        // Vowels
+        'aa': 'ఆ', 'ee': 'ఈ', 'oo': 'ఊ', 'ai': 'ఐ', 'au': 'ఔ',
+        'a': 'అ', 'i': 'ఇ', 'u': 'ఉ', 'e': 'ఎ', 'o': 'ఒ',
+        
+        // Consonants (aspirated first, then regular)
+        'kh': 'ఖ', 'gh': 'ఘ', 'ch': 'చ', 'chh': 'ఛ', 'jh': 'ఝ',
+        'th': 'థ', 'dh': 'ధ', 'ph': 'ఫ', 'bh': 'భ', 'sh': 'శ',
+        'k': 'క', 'g': 'గ', 'c': 'క', 'j': 'జ', 't': 'ట', 'd': 'డ',
+        'n': 'న', 'p': 'ప', 'b': 'బ', 'm': 'మ', 'y': 'య', 'r': 'ర',
+        'l': 'ల', 'v': 'వ', 'w': 'వ', 's': 'స', 'h': 'హ', 'z': 'జ',
+        'f': 'ఫ', 'q': 'క'
       };
       
       let result = '';
@@ -620,18 +624,28 @@ export default function AdminDashboard() {
       return result;
     };
     
-    // Helper: Devanagari to Roman transliteration
-    const devanagariToRoman = (text) => {
+    // Helper: Telugu to Roman transliteration
+    const teluguToRoman = (text) => {
       const charMap = {
-        'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'ee', 'उ': 'u', 'ऊ': 'oo',
-        'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au',
-        'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'च': 'ch', 'छ': 'chh',
-        'ज': 'j', 'झ': 'jh', 'ट': 't', 'ठ': 'th', 'ड': 'd', 'ढ': 'dh',
-        'ण': 'n', 'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n',
-        'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm',
-        'य': 'y', 'र': 'r', 'ल': 'l', 'व': 'v', 'श': 'sh', 'ष': 'sh',
-        'स': 's', 'ह': 'h', 'ा': 'a', 'ि': 'i', 'ी': 'ee', 'ु': 'u',
-        'ू': 'oo', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', '्': ''
+        // Independent Vowels
+        'అ': 'a', 'ఆ': 'aa', 'ఇ': 'i', 'ఈ': 'ee', 'ఉ': 'u', 'ఊ': 'oo',
+        'ఋ': 'ru', 'ౠ': 'ruu', 'ఎ': 'e', 'ఏ': 'e', 'ఐ': 'ai',
+        'ఒ': 'o', 'ఓ': 'o', 'ఔ': 'au',
+        
+        // Consonants
+        'క': 'k', 'ఖ': 'kh', 'ග': 'g', 'ఘ': 'gh', 'ఙ': 'ng',
+        'చ': 'ch', 'ఛ': 'chh', 'జ': 'j', 'ఝ': 'jh', 'ఞ': 'ny',
+        'ట': 't', 'ఠ': 'th', 'డ': 'd', 'ఢ': 'dh', 'ణ': 'n',
+        'త': 't', 'థ': 'th', 'ద': 'd', 'ధ': 'dh', 'న': 'n',
+        'ప': 'p', 'ఫ': 'ph', 'బ': 'b', 'భ': 'bh', 'మ': 'm',
+        'య': 'y', 'ర': 'r', 'ఱ': 'r', 'ల': 'l', 'ళ': 'l', 'ఴ': 'zh',
+        'వ': 'v', 'శ': 'sh', 'ష': 'sh', 'స': 's', 'హ': 'h',
+        'క్ష': 'ksh', 'ఱ': 'rr',
+        
+        // Vowel signs (matras)
+        'ా': 'aa', 'ి': 'i', 'ీ': 'ee', 'ు': 'u', 'ూ': 'oo',
+        'ృ': 'ru', 'ౄ': 'ruu', 'ె': 'e', 'ే': 'e', 'ై': 'ai',
+        'ొ': 'o', 'ో': 'o', 'ౌ': 'au', 'ం': 'm', 'ః': 'h', '్': ''
       };
       
       let result = '';
@@ -682,9 +696,9 @@ export default function AdminDashboard() {
       return variants;
     };
     
-    // Helper: Check if text is primarily Devanagari
-    const isDevanagari = (text) => {
-      return /[\u0900-\u097F]/.test(text);
+    // Helper: Check if text is primarily Telugu
+    const isTelugu = (text) => {
+      return /[\u0C00-\u0C7F]/.test(text);
     };
     
     // Step 1: Add original and case variants
@@ -709,24 +723,24 @@ export default function AdminDashboard() {
     // Step 4: Bidirectional transliteration
     const baseTexts = [productName, ...words];
     baseTexts.forEach(text => {
-      if (isDevanagari(text)) {
-        // Devanagari → Roman
-        const romanized = devanagariToRoman(text);
+      if (isTelugu(text)) {
+        // Telugu → Roman
+        const romanized = teluguToRoman(text);
         keywords.add(romanized);
         keywords.add(romanized.toLowerCase());
         
         // Apply phonetic substitutions on romanized
         applyPhoneticSubstitutions(romanized).forEach(v => keywords.add(v.toLowerCase()));
       } else {
-        // Roman → Devanagari
-        const devanagariVariant = romanToDevanagari(text);
-        keywords.add(devanagariVariant);
+        // Roman → Telugu
+        const teluguVariant = romanToTelugu(text);
+        keywords.add(teluguVariant);
         
         // Apply phonetic substitutions on original
         applyPhoneticSubstitutions(text).forEach(v => {
           keywords.add(v.toLowerCase());
           // Also transliterate phonetic variants
-          keywords.add(romanToDevanagari(v));
+          keywords.add(romanToTelugu(v));
         });
       }
     });
@@ -734,7 +748,7 @@ export default function AdminDashboard() {
     // Step 5: Smart filtering - keep meaningful keywords
     const filtered = Array.from(keywords).filter(kw => {
       // Remove empty, very short (< 2 chars), or pure punctuation
-      return kw && kw.trim().length >= 2 && /[a-zA-Z\u0900-\u097F]/.test(kw);
+      return kw && kw.trim().length >= 2 && /[a-zA-Z\u0C00-\u0C7F]/.test(kw);
     });
     
     // Step 6: Limit to ~20-30 most relevant keywords
