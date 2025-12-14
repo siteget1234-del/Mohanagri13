@@ -1513,6 +1513,116 @@ export default function AdminDashboard() {
     }
   };
 
+  // ========== CUSTOM CROP MANAGEMENT ==========
+  
+  // Get all categories (predefined + custom)
+  const getAllCategories = () => {
+    const predefinedCategories = CROP_CATEGORIES.map(cat => cat.name);
+    const allCategories = [...predefinedCategories, ...(shopData.customCategories || [])];
+    return [...new Set(allCategories)]; // Remove duplicates
+  };
+
+  // Get all crops grouped by category (predefined + custom)
+  const getAllCropsGrouped = () => {
+    // Start with predefined categories
+    const grouped = {};
+    CROP_CATEGORIES.forEach(category => {
+      grouped[category.name] = [...category.crops];
+    });
+
+    // Add custom crops
+    (shopData.customCrops || []).forEach(customCrop => {
+      if (!grouped[customCrop.category]) {
+        grouped[customCrop.category] = [];
+      }
+      if (!grouped[customCrop.category].includes(customCrop.name)) {
+        grouped[customCrop.category].push(customCrop.name);
+      }
+    });
+
+    return grouped;
+  };
+
+  // Handle Add Custom Crop
+  const handleAddCustomCrop = async () => {
+    // Validation
+    if (!newCropForm.name.trim()) {
+      showMessage('error', 'దయచేసి పంట పేరు నమోదు చేయండి (Please enter crop name)');
+      return;
+    }
+
+    const category = newCropForm.categoryType === 'existing' 
+      ? newCropForm.existingCategory 
+      : newCropForm.newCategory.trim();
+
+    if (!category) {
+      showMessage('error', 'దయచేసి వర్గాన్ని ఎంచుకోండి లేదా కొత్త వర్గం నమోదు చేయండి (Please select or enter category)');
+      return;
+    }
+
+    // Check if crop already exists
+    const allCropsGrouped = getAllCropsGrouped();
+    const allExistingCrops = Object.values(allCropsGrouped).flat();
+    if (allExistingCrops.includes(newCropForm.name.trim())) {
+      showMessage('error', 'ఈ పంట ఇప్పటికే జాబితాలో ఉంది (This crop already exists)');
+      return;
+    }
+
+    setSavingCrop(true);
+    try {
+      const newCrop = {
+        name: newCropForm.name.trim(),
+        category: category
+      };
+
+      // Update custom crops
+      const updatedCustomCrops = [...(shopData.customCrops || []), newCrop];
+      
+      // Update custom categories if new category
+      let updatedCustomCategories = shopData.customCategories || [];
+      if (newCropForm.categoryType === 'new' && !updatedCustomCategories.includes(category)) {
+        updatedCustomCategories = [...updatedCustomCategories, category];
+      }
+
+      // Save to database
+      const { error } = await supabase
+        .from('shop_data')
+        .update({ 
+          customCrops: updatedCustomCrops,
+          customCategories: updatedCustomCategories,
+          updated_at: new Date().toISOString() 
+        })
+        .eq('admin_id', user.id);
+
+      if (error) throw error;
+
+      // Update local state
+      setShopData(prev => ({
+        ...prev,
+        customCrops: updatedCustomCrops,
+        customCategories: updatedCustomCategories
+      }));
+
+      // Reset form and close modal
+      setNewCropForm({
+        name: '',
+        categoryType: 'existing',
+        existingCategory: '',
+        newCategory: ''
+      });
+      setShowAddCropModal(false);
+      showMessage('success', `పంట "${newCrop.name}" విజయవంతంగా జోడించబడింది! (Crop added successfully!)`);
+    } catch (error) {
+      console.error('Error adding custom crop:', error);
+      showMessage('error', 'పంట జోడించడంలో విఫలమైంది (Failed to add crop)');
+    } finally {
+      setSavingCrop(false);
+    }
+  };
+
+  // ========== END CUSTOM CROP MANAGEMENT ==========
+
+
 
   // Export Products to CSV
   const handleExportProducts = () => {
