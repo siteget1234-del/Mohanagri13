@@ -310,6 +310,8 @@ export default function AdminDashboard() {
           products: data.products || [],
           banners: data.banners || [],
           blogs: data.blogs || [],
+          customCrops: data.customCrops || [],
+          customCategories: data.customCategories || [],
           overview: data.overview || {
             totalViews: 0,
             totalOrders: 0,
