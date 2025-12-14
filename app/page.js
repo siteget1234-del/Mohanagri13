@@ -11,6 +11,7 @@ import CropView from '@/components/CropView';
 import AllCropsView from '@/components/AllCropsView';
 import BlogDetailView from '@/components/BlogDetailView';
 import AllGeneralBlogsView from '@/components/AllGeneralBlogsView';
+import SearchBar from '@/components/SearchBar';
 import { performSearch, logSearch } from '@/lib/searchAlgorithm';
 
 // Predefined Categories - Always show these 4
