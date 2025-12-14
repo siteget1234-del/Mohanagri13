@@ -587,14 +587,14 @@ export default function AdminDashboard() {
     // Common word mappings for better accuracy (Telugu agricultural terms)
     const commonWords = {
       // English to Telugu
-      'tomato': 'టమాటో', 'onion': 'ఉల్లిపాయ', 'potato': 'బంగాళాదుంప',
+      'tomato': 'టమాటో', 'onion': 'ఉల్లిపాయ', 'ullipaya': 'ఉల్లిపాయ', 'potato': 'బంగాళాదుంప',
       'chilli': 'మిర్చి', 'mirchi': 'మిర్చి', 'pepper': 'మిర్చి',
       'rice': 'వరి', 'wheat': 'గోధుమ', 'corn': 'మొక్కజొన్న',
       'seed': 'విత్తనం', 'seeds': 'విత్తనాలు', 'powder': 'పొడి',
       'fertilizer': 'ఎరువు', 'pesticide': 'క్రిమిసంహారిణి',
       'urea': 'యూరియా', 'npk': 'ఎన్పికె',
       // Telugu to English
-      'టమాటో': 'tomato', 'ఉల్లిపాయ': 'onion', 'బంగాళాదుంప': 'potato',
+      'టమాటో': 'tomato', 'ఉల్లిపాయ': 'onion ullipaya', 'బంగాళాదుంప': 'potato',
       'మిర్చి': 'mirchi', 'వరి': 'rice', 'గోధుమ': 'wheat',
       'మొక్కజొన్న': 'corn', 'విత్తనం': 'seed', 'విత్తనాలు': 'seeds',
       'పొడి': 'powder', 'ఎరువు': 'fertilizer', 'యూరియా': 'urea'
