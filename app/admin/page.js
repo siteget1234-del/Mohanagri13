@@ -3327,18 +3327,29 @@ export default function AdminDashboard() {
 
                 {/* Crop Selection Dropdown */}
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    పంట ఎంపిక (Crop Selection)
-                  </label>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="block text-sm font-semibold text-gray-700">
+                      పంట ఎంపిక (Crop Selection)
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setShowAddCropModal(true)}
+                      className="flex items-center space-x-1 text-xs text-emerald-600 hover:text-emerald-700 font-semibold transition"
+                      data-testid="add-crop-btn"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>కొత్త పంట జోడించండి</span>
+                    </button>
+                  </div>
                   <select
                     value={blogForm.selectedCrop}
                     onChange={(e) => setBlogForm(prev => ({ ...prev, selectedCrop: e.target.value }))}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
                   >
                     <option value="">అన్ని పంటలు (All Crops)</option>
-                    {CROP_CATEGORIES.map(category => (
-                      <optgroup key={category.name} label={category.name}>
-                        {category.crops.map(crop => (
+                    {Object.entries(getAllCropsGrouped()).map(([category, crops]) => (
+                      <optgroup key={category} label={category}>
+                        {crops.map(crop => (
                           <option key={crop} value={crop}>{crop}</option>
                         ))}
                       </optgroup>
